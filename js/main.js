@@ -1,0 +1,187 @@
+/* AI Development Academy: animacije i sitnice za landing page.
+   Stranica radi i bez JavaScripta; skripta samo dodaje pokret. */
+(function () {
+  var root = document.documentElement;
+  root.classList.remove('no-js');
+  root.classList.add('js');
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+  var tr = window.tr || function (s) { return s; }; // iz i18n.js
+
+  /* =========================================================
+     CIJENE PO KRUGOVIMA: UREĐUJ SAMO OVDJE
+     Svakih `days` dana cijena raste za jedan korak. Svaki korak mora biti
+     stvaran: kad krug istekne, stari Stripe link deaktiviraj.
+     ========================================================= */
+  var PROMO = {
+    firstDeadline: '2026-12-23T23:59:00+01:00', // kraj 1. kruga, hrvatsko vrijeme
+    days: 15,
+    coffee: 2, // cijena jedne kave u €, za rečenicu "To je oko X kava"
+    steps: [ // cijena i Stripe Payment Link za svaki krug; zadnji je puna cijena
+      { price: 90,  link: '#kupi' },
+      { price: 140, link: '#kupi' },
+      { price: 190, link: '#kupi' },
+      { price: 240, link: '#kupi' },
+      { price: 299, link: '#kupi' }
+    ]
+  };
+
+  var W = PROMO.days * 864e5, first = new Date(PROMO.firstDeadline).getTime(), last = PROMO.steps.length - 1;
+  var MONTHS = ['siječnja','veljače','ožujka','travnja','svibnja','lipnja','srpnja','kolovoza','rujna','listopada','studenoga','prosinca'];
+  function eur(n) { return n.toLocaleString('hr-HR') + ' €'; }
+  function longDate(t) { var d = new Date(t); return d.getDate() + '. ' + MONTHS[d.getMonth()]; }
+  function setAll(sel, text) { document.querySelectorAll(sel).forEach(function (el) { el.textContent = text; }); }
+  // krug i: od roka (i-1) do roka i = first + i*W
+  function stepAt(t) { return t <= first ? 0 : Math.min(last, Math.ceil((t - first) / W)); }
+
+  var idx = stepAt(Date.now()), step = PROMO.steps[idx], full = PROMO.steps[last].price, deadline = first + idx * W;
+  setAll('[data-price]', eur(step.price));
+  document.querySelectorAll('[data-price-to]').forEach(function (el) { el.dataset.priceTo = step.price; });
+  document.querySelectorAll('a[data-buy]').forEach(function (a) { a.href = step.link; });
+
+  var ld = document.querySelector('script[type="application/ld+json"]');
+  if (ld) {
+    var j = JSON.parse(ld.textContent);
+    j.offers.price = String(step.price);
+    if (idx < last) j.offers.priceValidUntil = new Date(deadline).toISOString().slice(0, 10);
+    ld.textContent = JSON.stringify(j);
+  }
+
+  if (idx === last) {
+    // promocija gotova: makni sve što govori o nižoj cijeni i roku
+    document.querySelectorAll('[data-promo]').forEach(function (el) { el.hidden = true; });
+  } else {
+    setAll('[data-deadline-text]', tr(longDate(deadline)));
+    setAll('[data-save]', eur(full - step.price));
+    setAll('[data-pct]', '−' + Math.round((1 - step.price / full) * 100) + ' %');
+    setAll('[data-coffees]', Math.round(step.price / PROMO.coffee));
+
+    var tick = function () {
+      var ms = deadline - Date.now();
+      if (ms <= 0) { location.reload(); return; } // novi krug: nova cijena i link
+      var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+      setAll('[data-countdown]', (d ? d + ' d ' : '') + h + ' h ' + String(m).padStart(2, '0') + ' min ' + String(s).padStart(2, '0') + ' s');
+      document.querySelectorAll('.countdown').forEach(function (el) { el.hidden = false; });
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  /* ---------- Brojač koji raste (1.284 posjeta, 46 rezervacija) ---------- */
+  function fmt(n) { return Math.round(n).toLocaleString('hr-HR'); }
+
+  function countUp(el, from, to, ms, suffix, done) {
+    if (reduce) { el.textContent = fmt(to) + (suffix || ''); if (done) done(); return; }
+    var start = null;
+    function step(t) {
+      if (!start) start = t;
+      var p = Math.min((t - start) / ms, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(from + (to - from) * e) + (suffix || '');
+      if (p < 1) requestAnimationFrame(step);
+      else if (done) done();
+    }
+    requestAnimationFrame(step);
+  }
+
+  setTimeout(function () {
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      countUp(el, 0, +el.dataset.count, 1400);
+    });
+  }, 600);
+
+  /* ---------- Obavijesti koje "uživo" iskaču u admin panelu ---------- */
+  var toast = document.querySelector('.toast');
+  if (toast && !reduce) {
+    var msgs = [
+      'Nova rezervacija: Lea P., 16:00',
+      'Nova recenzija: ★★★★★',
+      'Posjetitelj s Googlea rezervirao termin',
+      'Podsjetnik poslan: 3 klijenta'
+    ].map(tr);
+    var label = toast.querySelector('span');
+    var i = 0;
+    function cycle() {
+      label.textContent = msgs[i % msgs.length];
+      toast.classList.add('show');
+      setTimeout(function () { toast.classList.remove('show'); }, 2600);
+      i++;
+    }
+    setTimeout(function () { cycle(); setInterval(cycle, 4200); }, 1800);
+  }
+
+  /* ---------- Otkrivanje sadržaja pri skrolanju ---------- */
+  var groups = [
+    '.pain h2', '.pain-list li', '.pain-punch',
+    '.window h2', '.window p',
+    '.method h2', '.method .intro', '.step', '.ba-col',
+    '.outcome h2', '.outcome .lead', '.features li', '.compare',
+    '.programs h2', '.prog-meta', '.prog', '.author',
+    '.imagine h2', '.offer-sec h2', '.offer-sec .sub', '.offer',
+    '.guarantee', '#fit-h', '.fit-col',
+    '.faq h2', '.faq details',
+    '.close h2', '.close p', '.close .cta'
+  ];
+  var targets = [];
+  groups.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el, idx) {
+      el.classList.add('reveal');
+      el.style.setProperty('--d', Math.min(idx, 8) * 0.07 + 's');
+      targets.push(el);
+    });
+  });
+
+  if (hasIO && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  } else {
+    targets.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Cijena u ponudi pada s 299 € na 90 € ---------- */
+  var price = document.querySelector('[data-price-from]');
+  if (price) {
+    var from = +price.dataset.priceFrom, to = +price.dataset.priceTo;
+    var run = function () {
+      countUp(price, from, to, 1300, ' €', function () { price.classList.add('done'); });
+    };
+    if (hasIO && !reduce) {
+      price.textContent = from + ' €';
+      var pio = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { setTimeout(run, 350); pio.disconnect(); }
+      }, { threshold: 0.6 });
+      pio.observe(price);
+    }
+  }
+
+  /* ---------- Mobilna traka: pokaži kad korisnik prođe prvi gumb ---------- */
+  var sticky = document.querySelector('.sticky');
+  var heroCta = document.querySelector('.hero .cta');
+  var offer = document.querySelector('#ponuda .offer');
+  if (sticky && heroCta && hasIO) {
+    var pastHero = false, onOffer = false;
+    var update = function () { sticky.classList.toggle('show', pastHero && !onOffer); };
+    new IntersectionObserver(function (en) {
+      pastHero = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; update();
+    }).observe(heroCta);
+    if (offer) new IntersectionObserver(function (en) {
+      onOffer = en[0].isIntersecting; update();
+    }, { threshold: 0.2 }).observe(offer);
+  } else if (sticky) {
+    sticky.classList.add('show');
+  }
+
+  /* ---------- FAQ: otvoreno samo jedno pitanje ---------- */
+  var details = document.querySelectorAll('.faq details');
+  details.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) details.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+
+})();
