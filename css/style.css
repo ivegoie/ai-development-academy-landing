@@ -20,7 +20,7 @@ section{padding:96px 0}
 
 /* CTA */
 .cta{display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:var(--orange);color:#fff;text-decoration:none;border-radius:16px;padding:20px 34px;box-shadow:0 6px 0 #B84C05;transition:transform .12s, box-shadow .12s;white-space:nowrap}
-.cta:hover{transform:translateY(2px);box-shadow:0 4px 0 #B84C05}
+@media (hover:hover){.cta:hover{transform:translateY(2px);box-shadow:0 4px 0 #B84C05}}
 .cta:active{transform:translateY(6px);box-shadow:0 0 0 #B84C05}
 .cta b{font-family:var(--display);font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
 .cta small{font-size:.82rem;opacity:.92;font-weight:500}
@@ -337,7 +337,7 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
 .lesson small{opacity:.85;font-size:.85rem}
 .lesson-play{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-40px 0 0 -32px;border-radius:50%;background:#fff;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);transition:transform .2s}
 .lesson-play::after{content:"";position:absolute;left:25px;top:20px;border-left:19px solid var(--orange);border-block:12px solid transparent}
-.lesson:hover .lesson-play{transform:scale(1.08)}
+@media (hover:hover){.lesson:hover .lesson-play{transform:scale(1.08)}}
 .lesson:disabled{cursor:default}
 .lesson:disabled .lesson-play{opacity:.3;transform:none}
 .lesson:disabled small::after{content:" · video uskoro"}
@@ -363,3 +363,82 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
 @media (max-width:700px){.mid-offer{flex-direction:column;align-items:stretch;padding:24px 20px}}
 /* traka s odbrojavanjem ostaje na vrhu na računalu (na mobitelu je donja traka) */
 @media (min-width:701px){.bar{position:sticky;top:0;z-index:30}}
+
+/* =========================================================
+   MOBITEL: kraća stranica, kompaktnije kartice
+   ========================================================= */
+@media (max-width:700px){
+  html{-webkit-text-size-adjust:100%}
+  a,button,summary{-webkit-tap-highlight-color:transparent}
+  section{padding:56px 0}
+  h2{font-size:1.85rem}
+  .hero{padding:28px 0 56px}
+  .hero-grid{gap:36px}
+  .kicker{margin-bottom:16px;font-size:.85rem}
+  .hero h1{font-size:2.3rem;margin-bottom:16px}
+  .hero-sub{font-size:1.05rem;margin-bottom:24px}
+  .hero .cta-micro{font-size:.8rem;gap:6px 12px}
+
+  /* primjer admin panela: tri termina, brojke u jednom redu */
+  .hero .app-col .slot:nth-child(5),.bars{display:none}
+  .app-col+.app-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .review{grid-column:1/-1;margin-top:0}
+  .app-caption{margin-top:12px;font-size:.85rem}
+
+  /* koraci: broj lijevo, tekst desno */
+  .steps{gap:10px}
+  .step{display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding:18px 20px;border-radius:16px}
+  .step-n{grid-row:span 2;font-size:2.2rem;margin:0}
+  .step h3{font-size:1.2rem;margin-bottom:4px}
+  .step p{font-size:.95rem}
+  .imagine .step{display:block}
+  .imagine h2{margin-bottom:24px}
+  .method .intro{margin-bottom:28px}
+  .ba{margin-top:32px}
+  .ba-col{padding:22px}
+
+  .features{grid-template-columns:1fr 1fr;gap:0 14px}
+  .features li{font-size:.92rem;padding:8px 0 8px 18px}
+  .features li::before{top:16px;width:8px;height:8px}
+  .compare{padding:20px}
+  .compare-row{padding:14px 0}
+  .compare-row span{font-size:.92rem}
+  .compare-row b{font-size:1.25rem}
+  .compare-row.good{padding:14px}
+  .compare-row.good b{font-size:1.6rem}
+
+  .programs h2{margin-bottom:28px}
+  .prog-meta{font-size:.82rem;margin:-16px 0 20px}
+  .prog-tasks{font-size:1rem;margin:0 0 24px}
+  .prog{padding:20px 0}
+  .prog h3{font-size:1.35rem}
+
+  /* videi lekcija: kompaktni redovi, play gumb lijevo */
+  .lessons{margin-top:32px}
+  .lessons-h{font-size:1.25rem;margin-bottom:14px}
+  .lessons-grid{gap:10px}
+  .lessons-grid .lesson{aspect-ratio:auto;min-height:84px;padding:16px 16px 16px 84px;justify-content:center;border-radius:14px}
+  .lessons-grid .lesson-play{left:16px;width:52px;height:52px;margin:-26px 0 0}
+  .lessons-grid .lesson-play::after{left:21px;top:16px;border-left-width:15px;border-block-width:10px}
+  .lessons-grid .lesson-on{aspect-ratio:16/9;padding:0}
+  .mid-offer{margin-top:28px}
+  .lesson-intro{padding:20px}
+  .lesson-intro b{font-size:1.25rem}
+  .lesson-intro .lesson-play{width:68px;height:68px;margin:-44px 0 0 -34px}
+  .lesson-intro .lesson-play::after{left:27px;top:21px;border-left-width:20px;border-block-width:13px}
+
+  .author{gap:16px}
+  .author-photo{width:96px;height:96px}
+  .offer-sec .sub{margin-bottom:28px}
+  .stack li{font-size:.92rem;padding:11px 0}
+  .today{padding:20px}
+  .today strong{font-size:3.6rem}
+  .guarantee{gap:18px}
+  .seal{width:104px;height:104px}
+  .seal b{font-size:2.2rem}
+  .fit-col{padding:22px}
+  summary{font-size:1.02rem;padding:18px 40px 18px 0}
+  .close p{font-size:1.02rem}
+}
+.nw,.countdown b{white-space:nowrap}
+@media (max-width:700px){.seal span{font-size:.72rem}}
