@@ -157,7 +157,6 @@ section{padding:96px 0}
 .today small{color:var(--ink-soft);font-size:.95rem}
 .offer .cta{width:100%}
 .offer .cta-micro{justify-content:center}
-.deadline{text-align:center;margin-top:18px;font-weight:600;color:var(--red);font-size:.98rem}
 
 /* guarantee */
 .guarantee{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;background:#fff;border:2px solid var(--green);border-radius:26px;padding:40px}
@@ -474,4 +473,3 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
 .after-buy li{counter-increment:ab;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:baseline;font-size:.98rem;color:var(--ink-soft)}
 .after-buy li::before{content:counter(ab);display:grid;place-content:center;width:30px;height:30px;border-radius:50%;background:var(--violet-tint);color:var(--violet);font-weight:700;font-size:.9rem}
 .after-buy b{color:var(--ink)}
-.deadline .countdown{white-space:nowrap}
