@@ -222,11 +222,15 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
   .seal{margin:0 auto}
   .cta{width:100%;padding:18px 20px}
   footer{padding-bottom:110px}
-  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 30px -12px rgba(22,23,58,.3)}
-  .sticky p{font-size:.85rem;line-height:1.25;color:var(--ink-soft)}
-  .sticky p b{font-family:var(--display);font-size:1.35rem;color:var(--ink)}
-  .sticky p s{color:#9A9CB8}
-  .sticky a{background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:12px;white-space:nowrap}
+  .sticky{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:var(--ink);color:#fff;border-radius:18px;box-shadow:0 18px 40px -12px rgba(22,23,58,.6)}
+  .sticky p{line-height:1.1}
+  .sticky p b{font-family:var(--display);font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+  .sticky p s{color:#8F92C4;font-size:.9rem;margin-left:2px}
+  .sticky small{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:.75rem;color:#FFB37A}
+  .sticky small b{font-variant-numeric:tabular-nums;font-weight:600}
+  .sticky small i{width:6px;height:6px;border-radius:50%;background:#FF8A3D;animation:blink 1.2s infinite}
+  .sticky a{background:var(--orange);color:#fff;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.05rem;padding:14px 18px;border-radius:14px;white-space:nowrap;box-shadow:0 4px 0 #B84C05}
+  .sticky a:active{transform:translateY(3px);box-shadow:0 1px 0 #B84C05}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -293,7 +297,7 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
 
 /* Mobilna traka za kupnju: pojavi se tek kad prođeš prvi gumb */
 @media (max-width:700px){
-  .js .sticky{transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .js .sticky{transform:translateY(calc(100% + 30px));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
   .js .sticky.show{transform:none}
 }
 
@@ -442,3 +446,5 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
 }
 .nw,.countdown b{white-space:nowrap}
 @media (max-width:700px){.seal span{font-size:.72rem}}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.sticky small i{animation:none}}
