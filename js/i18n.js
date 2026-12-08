@@ -41,7 +41,8 @@
     sustav: 'sistem', sustava: 'sistema', sustave: 'sisteme', sustavu: 'sistemu',
     projekt: 'projekat', uvjet: 'uslov', uvjeti: 'uslovi', privola: 'saglasnost', kupnja: 'kupovina',
     dobivam: 'dobijam', 'dobivaš': 'dobijaš', dobivaju: 'dobijaju', dobivati: 'dobijati',
-    kontrolirati: 'kontrolisati', 'kontroliraš': 'kontrolišeš', rezervira: 'rezerviše', rezervirao: 'rezervisao', tutoriale: 'tutorijale',
+    kontrolirati: 'kontrolisati', 'kontroliraš': 'kontrolišeš', rezervira: 'rezerviše', rezervirao: 'rezervisao', tutoriale: 'tutorijale', tutoriala: 'tutorijala',
+    rezerviraju: 'rezervišu', 'riskiraš': 'rizikuješ', razini: 'nivou', 'računalo': 'računar', 'računala': 'računara',
     'siječnja': 'januara', 'veljače': 'februara', 'ožujka': 'marta', travnja: 'aprila', svibnja: 'maja', lipnja: 'juna',
     srpnja: 'jula', rujna: 'septembra', listopada: 'oktobra', studenoga: 'novembra', prosinca: 'decembra'
   };
@@ -68,7 +69,8 @@
       promijene: 'promene', promijeni: 'promeni', prosjek: 'prosek', 'provjeravaš': 'proveravaš', provjere: 'provere',
       provjeri: 'proveri', provjeriti: 'proveriti', 'provjeriš': 'proveriš', razumije: 'razume', razumijevanje: 'razumevanje', 'razumiješ': 'razumeš',
       'sljedeći': 'sledeći', uvjerio: 'uverio', umjesto: 'umesto', uvijek: 'uvek', 'vježbu': 'vežbu', 'vještina': 'veština',
-      'vještinu': 'veštinu', vrijedi: 'vredi', vrijede: 'vrede', vrijednost: 'vrednost'
+      'vještinu': 'veštinu', vrijedi: 'vredi', vrijede: 'vrede', vrijednost: 'vrednost',
+      mjesec: 'mesec', htio: 'hteo', mjestu: 'mestu', unaprijed: 'unapred', razumjeti: 'razumeti'
     }
   };
 
