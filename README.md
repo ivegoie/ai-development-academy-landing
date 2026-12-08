@@ -1,4 +1,4 @@
-# AI Development Academy: landing page
+# Postani Dev uz AI: landing page
 
 Statična stranica: HTML, CSS i JavaScript, bez frameworka i bez build koraka.
 

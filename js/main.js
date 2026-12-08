@@ -1,4 +1,4 @@
-/* AI Development Academy: animacije i sitnice za landing page.
+/* Postani Dev uz AI: animacije i sitnice za landing page.
    Stranica radi i bez JavaScripta; skripta samo dodaje pokret. */
 (function () {
   var root = document.documentElement;
