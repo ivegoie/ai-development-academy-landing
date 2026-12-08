@@ -81,7 +81,7 @@ section{padding:96px 0}
 .pain-list li{display:grid;grid-template-columns:28px 1fr;gap:14px;font-size:1.12rem;padding:16px 20px;background:#202256;border-radius:14px}
 .pain-list li::before{content:"✕";color:#FF6B7F;font-weight:700;font-size:1.1rem;line-height:1.6}
 .pain-punch{font-family:var(--display);font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800;line-height:1.15;letter-spacing:-.02em}
-.pain-punch span{display:block;color:#FFB37A;margin-top:8px}
+.pain-punch span{display:block;color:#FFB37A;margin-top:14px;font-size:1.6em;line-height:1.02;letter-spacing:-.03em}
 
 /* window of opportunity */
 .window{background:#fff}
