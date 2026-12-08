@@ -36,7 +36,7 @@
     ['što se događa', 'šta se događa'], ['što ako', 'šta ako'], ['za što', 'za šta'], ['točno što', 'tačno šta'], ['što ćeš', 'šta ćeš'], ['pogledaj što', 'pogledaj šta']
   ];
   var BS_SR_WORDS = {
-    tko: 'ko', netko: 'neko', nitko: 'niko', 'točno': 'tačno', 'uopće': 'uopšte',
+    tko: 'ko', netko: 'neko', nitko: 'niko', 'točno': 'tačno', 'uopće': 'uopšte', kupnje: 'kupovine',
     'tisuće': 'hiljade', kava: 'kafa', kavu: 'kafu',
     sustav: 'sistem', sustava: 'sistema', sustave: 'sisteme', sustavu: 'sistemu',
     projekt: 'projekat', uvjet: 'uslov', uvjeti: 'uslovi', privola: 'saglasnost', kupnja: 'kupovina',
@@ -71,7 +71,7 @@
       'sljedeći': 'sledeći', uvjerio: 'uverio', umjesto: 'umesto', uvijek: 'uvek', 'vježbu': 'vežbu', 'vještina': 'veština',
       'vještinu': 'veštinu', vrijedi: 'vredi', vrijede: 'vrede', vrijednost: 'vrednost',
       mjesec: 'mesec', htio: 'hteo', mjestu: 'mestu', unaprijed: 'unapred', razumjeti: 'razumeti',
-      vidjeti: 'videti', dio: 'deo', dijelove: 'delove'
+      vidjeti: 'videti', dio: 'deo', dijelove: 'delove', zastarijeva: 'zastareva', mjeseci: 'meseci', ponedjeljak: 'ponedeljak'
     }
   };
 

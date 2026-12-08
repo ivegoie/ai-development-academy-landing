@@ -143,7 +143,7 @@
     '.method h2', '.method .intro', '.step', '.ba-col',
     '.outcome h2', '.outcome .lead', '.features li', '.compare',
     '.programs h2', '.prog-stats div', '.prog-tasks', '.prog', '.lessons', '.mid-offer', '.author',
-    '.imagine h2', '.offer-sec h2', '.offer-sec .sub', '.offer', '.after-buy li',
+    '.imagine h2', '.imagine .intro', '.intro-video .intro', '.fit-h + .intro', '.offer-sec h2', '.offer-sec .sub', '.offer', '.after-buy li',
     '.guarantee', '.fit-h',
     '.faq h2', '.faq details',
     '.close h2', '.close p', '.close .cta'

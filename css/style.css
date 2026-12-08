@@ -561,3 +561,7 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
   .beliefs .step h3{font-size:1.2rem}
 }
 @media (prefers-reduced-motion:reduce){.js .road li.in::before{animation:none}}
+
+/* Uvodni odlomci ispod naslova u sekcijama koje ih prije nisu imale */
+.imagine h2,.intro-video h2,.fit-h{margin-bottom:14px}
+.intro-video .intro,.fit-h+.intro{margin-bottom:28px}
