@@ -57,7 +57,7 @@
   var SR = {
     phrases: [
       ['ovaj tjedan', 'ove nedelje'], ['s Googlea', 'sa Gugla'], ['tvojoj domeni', 'tvom domenu'], ['vrijedi do', 'važi do'],
-      ['je li', 'da li je'], ['dobivam li', 'da li dobijam'], ['trebam li', 'da li treba'], ['hoćeš li', 'da li ćeš'], ['mogu li', 'da li mogu']
+      ['što ti obećavam', 'šta ti obećavam'], ['je li', 'da li je'], ['dobivam li', 'da li dobijam'], ['trebam li', 'da li treba'], ['hoćeš li', 'da li ćeš'], ['mogu li', 'da li mogu']
     ],
     words: {
       kolovoza: 'avgusta', posjetitelj: 'posetilac', eura: 'evra', certifikat: 'sertifikat', certifikata: 'sertifikata',
@@ -71,7 +71,7 @@
       'sljedeći': 'sledeći', uvjerio: 'uverio', umjesto: 'umesto', uvijek: 'uvek', 'vježbu': 'vežbu', 'vještina': 'veština',
       'vještinu': 'veštinu', vrijedi: 'vredi', vrijede: 'vrede', vrijednost: 'vrednost',
       mjesec: 'mesec', htio: 'hteo', mjestu: 'mestu', unaprijed: 'unapred', razumjeti: 'razumeti',
-      vidjeti: 'videti', dio: 'deo', dijelove: 'delove', zastarijeva: 'zastareva', mjeseci: 'meseci', ponedjeljak: 'ponedeljak'
+      vidjeti: 'videti', dio: 'deo', dijelove: 'delove', zastarijeva: 'zastareva', zastarijevaju: 'zastarevaju', mijenjam: 'menjam', mjeseci: 'meseci', ponedjeljak: 'ponedeljak'
     }
   };
 

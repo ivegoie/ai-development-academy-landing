@@ -565,3 +565,13 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
 /* Uvodni odlomci ispod naslova u sekcijama koje ih prije nisu imale */
 .imagine h2,.intro-video h2,.fit-h{margin-bottom:14px}
 .intro-video .intro,.fit-h+.intro{margin-bottom:28px}
+
+/* Autor: citat i obećanja */
+.author{align-items:start}
+.author p.author-quote{font-family:var(--display);font-weight:800;font-size:1.4rem;line-height:1.25;letter-spacing:-.015em;color:var(--ink);margin-top:20px}
+.author-sub{font-size:1.1rem;margin:24px 0 12px}
+.author-promise{list-style:none;padding:0;margin:0;display:grid;gap:10px;text-align:left}
+.author-promise li{position:relative;padding-left:26px;color:var(--ink-soft);font-size:1rem}
+.author-promise li::before{content:"";position:absolute;left:2px;top:8px;width:11px;height:6px;border-left:2.5px solid var(--violet);border-bottom:2.5px solid var(--violet);transform:rotate(-45deg)}
+.author-promise b{color:var(--ink)}
+@media (max-width:700px){.author p.author-quote{font-size:1.2rem}}
