@@ -71,7 +71,7 @@
       'sljedeći': 'sledeći', uvjerio: 'uverio', umjesto: 'umesto', uvijek: 'uvek', 'vježbu': 'vežbu', 'vještina': 'veština',
       'vještinu': 'veštinu', vrijedi: 'vredi', vrijede: 'vrede', vrijednost: 'vrednost',
       mjesec: 'mesec', htio: 'hteo', mjestu: 'mestu', unaprijed: 'unapred', razumjeti: 'razumeti',
-      vidjeti: 'videti', dio: 'deo', dijelove: 'delove', zastarijeva: 'zastareva', zastarijevaju: 'zastarevaju', mijenjam: 'menjam', mjeseci: 'meseci', ponedjeljak: 'ponedeljak'
+      vidjeti: 'videti', dio: 'deo', dijelove: 'delove', zastarijeva: 'zastareva', zastarijevaju: 'zastarevaju', mijenjam: 'menjam', dvije: 'dve', mjeseci: 'meseci', ponedjeljak: 'ponedeljak'
     }
   };
 
