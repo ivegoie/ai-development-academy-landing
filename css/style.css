@@ -351,7 +351,15 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
 .lesson:disabled small::after{content:" · video uskoro"}
 .lesson-on{padding:0;background:#000;cursor:auto}
 .lesson-on iframe,.lesson-on video{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media (max-width:960px){.lessons-grid{grid-template-columns:1fr}}
+/* tablet i mobitel: lekcije kao kompaktni redovi, play gumb lijevo */
+@media (max-width:960px){
+  .lessons-grid{grid-template-columns:1fr}
+  .lessons-grid{gap:10px}
+  .lessons-grid .lesson{aspect-ratio:auto;min-height:84px;padding:16px 16px 16px 84px;justify-content:center;border-radius:14px}
+  .lessons-grid .lesson-play{left:16px;width:52px;height:52px;margin:-26px 0 0}
+  .lessons-grid .lesson-play::after{left:21px;top:16px;border-left-width:15px;border-block-width:10px}
+  .lessons-grid .lesson-on{aspect-ratio:16/9;padding:0}
+}
 .prog-tasks{font-size:1.1rem;color:var(--ink-soft);max-width:40em;margin:-16px 0 36px}
 .prog-tasks b{color:var(--ink)}
 .intro-video{padding-top:0}
@@ -389,6 +397,8 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
   /* gumbi od ruba do ruba */
   .hero-buy{display:grid}
   .cta{display:flex;width:100%;white-space:normal;text-align:center}
+  .cta b{font-size:1.18rem}
+  [data-price],.cta-micro span{white-space:nowrap}
 
   /* primjer admin panela: tri termina, brojke u jednom redu */
   .hero .app-col .slot:nth-child(5),.bars{display:none}
@@ -429,11 +439,6 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
   /* videi lekcija: kompaktni redovi, play gumb lijevo */
   .lessons{margin-top:32px}
   .lessons-h{font-size:1.25rem;margin-bottom:14px}
-  .lessons-grid{gap:10px}
-  .lessons-grid .lesson{aspect-ratio:auto;min-height:84px;padding:16px 16px 16px 84px;justify-content:center;border-radius:14px}
-  .lessons-grid .lesson-play{left:16px;width:52px;height:52px;margin:-26px 0 0}
-  .lessons-grid .lesson-play::after{left:21px;top:16px;border-left-width:15px;border-block-width:10px}
-  .lessons-grid .lesson-on{aspect-ratio:16/9;padding:0}
   .mid-offer{margin-top:28px}
   .lesson-intro{padding:20px}
   .lesson-intro b{font-size:1.25rem}
@@ -469,3 +474,4 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
 .after-buy li{counter-increment:ab;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:baseline;font-size:.98rem;color:var(--ink-soft)}
 .after-buy li::before{content:counter(ab);display:grid;place-content:center;width:30px;height:30px;border-radius:50%;background:var(--violet-tint);color:var(--violet);font-weight:700;font-size:.9rem}
 .after-buy b{color:var(--ink)}
+.deadline .countdown{white-space:nowrap}
