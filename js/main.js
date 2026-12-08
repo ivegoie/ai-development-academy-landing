@@ -86,11 +86,33 @@
     requestAnimationFrame(step);
   }
 
+  // Hero naslov: riječi u maske; elementi (<del>, .nw) ostaju u jednom komadu
+  var h1 = document.querySelector('.hero h1');
+  if (h1 && !reduce) {
+    var wi = 0, last = null, mask = function (node) {
+      var w = document.createElement('span'), inner = document.createElement('span');
+      w.className = 'w'; inner.style.setProperty('--i', wi++);
+      inner.appendChild(node); w.appendChild(inner); last = inner; return w;
+    };
+    Array.prototype.slice.call(h1.childNodes).forEach(function (n) {
+      if (n.nodeType !== 3) { var ph = document.createComment(''); n.replaceWith(ph); ph.replaceWith(mask(n)); return; }
+      var frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(function (part, k) {
+        if (!part) return;
+        // točka odmah iza <del> ide u istu masku, da ne padne sama u novi red
+        if (k === 0 && last) { last.appendChild(document.createTextNode(part)); return; }
+        frag.appendChild(/^\s+$/.test(part) ? document.createTextNode(part) : mask(document.createTextNode(part)));
+      });
+      n.replaceWith(frag);
+    });
+    h1.classList.add('split');
+  }
+
   setTimeout(function () {
     document.querySelectorAll('[data-count]').forEach(function (el) {
-      countUp(el, 0, +el.dataset.count, 1400);
+      countUp(el, 0, +el.dataset.count, 1600);
     });
-  }, 600);
+  }, 950);
 
   /* ---------- Obavijesti koje "uživo" iskaču u admin panelu ---------- */
   var toast = document.querySelector('.toast');
@@ -109,7 +131,7 @@
       setTimeout(function () { toast.classList.remove('show'); }, 2600);
       i++;
     }
-    setTimeout(function () { cycle(); setInterval(cycle, 4200); }, 1800);
+    setTimeout(function () { cycle(); setInterval(cycle, 4200); }, 2400);
   }
 
   /* ---------- Otkrivanje sadržaja pri skrolanju ---------- */

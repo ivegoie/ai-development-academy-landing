@@ -239,27 +239,50 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
    "smanji pokrete" (prefers-reduced-motion).
    ========================================================= */
 
-/* Precrtana "stranicu" u naslovu: crta se povlači nakon učitavanja */
-.hero h1 del{text-decoration:none;color:#8A8DAA;background:linear-gradient(var(--red),var(--red)) no-repeat 0 58%/0% .09em;animation:strike .6s .7s cubic-bezier(.6,0,.2,1) forwards}
+/* Precrtana "stranicu" u naslovu: crta se povlači kad riječi slete */
+.hero h1 del{text-decoration:none;color:#8A8DAA;background:linear-gradient(var(--red),var(--red)) no-repeat 0 58%/0% .09em;animation:strike .55s 1.05s cubic-bezier(.7,0,.2,1) forwards}
 @keyframes strike{to{background-size:100% .09em}}
 
-/* Ulaz hero sekcije */
-.js .hero .kicker,.js .hero h1,.js .hero-sub,.js .hero .cta,.js .hero .cta-micro{opacity:0;transform:translateY(18px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+/* Ulaz hero sekcije: expo-out, s blurom koji se izoštri */
+.js .hero .kicker,.js .hero h1,.js .hero-sub,.js .hero .cta,.js .hero .cta-micro{opacity:0;transform:translateY(24px);filter:blur(6px);animation:rise 1s cubic-bezier(.16,1,.3,1) forwards}
+.js .hero .kicker{transform:translateY(10px) scale(.8);transform-origin:0 50%}
 .js .hero h1{animation-delay:.08s}
-.js .hero-sub{animation-delay:.22s}
-.js .hero .cta{animation-delay:.34s}
-.js .hero .cta-micro{animation-delay:.44s}
-.js .hero .app{opacity:0;animation:appIn .9s .25s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes rise{to{opacity:1;transform:none}}
-@keyframes appIn{from{opacity:0;transform:translateY(30px) rotate(3deg)}to{opacity:1;transform:rotate(1.2deg)}}
+.js .hero-sub{animation-delay:.75s}
+.js .hero .cta{animation:ctaIn .9s .95s cubic-bezier(.3,1.4,.5,1) forwards;transform:scale(.85);transform-origin:0 50%}
+.js .hero .cta-micro{animation-delay:1.1s}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+@keyframes ctaIn{to{opacity:1;transform:none;filter:none}}
 
-/* Termini u admin panelu ulaze jedan po jedan */
-.js .hero .slot{opacity:0;transform:translateX(-10px);animation:slotIn .45s cubic-bezier(.2,.8,.2,1) forwards}
-.js .hero .slot:nth-child(2){animation-delay:.7s}
-.js .hero .slot:nth-child(3){animation-delay:.82s}
-.js .hero .slot:nth-child(4){animation-delay:.94s}
-.js .hero .slot:nth-child(5){animation-delay:1.06s}
-@keyframes slotIn{to{opacity:1;transform:none}}
+/* Naslov: riječi izranjaju iz maske (razdvaja main.js), cijele riječi i <del> ostaju u komadu */
+.js .hero h1.split{opacity:1;transform:none;filter:none;animation:none}
+.js .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .05em .16em;margin:-.12em -.05em -.16em}
+.js .hero h1 .w>span{display:inline-block;transform:translateY(120%) rotate(6deg);transform-origin:0 100%;animation:wordUp 1.1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(.12s + var(--i,0)*.055s)}
+@keyframes wordUp{to{transform:none}}
+
+/* Admin panel doleti u 3D i sleti */
+.js .hero .app{opacity:0;animation:appIn 1.4s .35s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes appIn{from{opacity:0;transform:perspective(1400px) translateY(110px) rotateX(32deg) rotateY(-16deg) scale(.86)}to{opacity:1;transform:rotate(1.2deg)}}
+.js .hero .app-top{opacity:0;transform:translateY(-100%);animation:rise .7s .75s cubic-bezier(.16,1,.3,1) forwards}
+.js .hero .app h4,.js .hero .stat,.js .hero .review{opacity:0;transform:translateY(12px);animation:rise .7s .95s cubic-bezier(.16,1,.3,1) forwards}
+.js .hero .stat+.bars+.stat{animation-delay:1.15s}
+.js .hero .review{animation:review .7s 1.5s cubic-bezier(.3,1.6,.5,1) forwards;transform:scale(.8)}
+@keyframes review{to{opacity:1;transform:none}}
+.js .hero .bars i{animation-duration:1s;animation-timing-function:cubic-bezier(.3,1.4,.5,1)}
+.js .hero .bars i:nth-child(1){animation-delay:1s}.js .hero .bars i:nth-child(2){animation-delay:1.06s}
+.js .hero .bars i:nth-child(3){animation-delay:1.12s}.js .hero .bars i:nth-child(4){animation-delay:1.18s}
+.js .hero .bars i:nth-child(5){animation-delay:1.24s}.js .hero .bars i:nth-child(6){animation-delay:1.3s}
+.js .hero .bars i:nth-child(7){animation-delay:1.36s}
+
+/* Termini u admin panelu ulijeću jedan po jedan */
+.js .hero .slot{opacity:0;transform:translateX(-24px);filter:blur(4px);animation:rise .7s cubic-bezier(.16,1,.3,1) forwards}
+.js .hero .slot:nth-child(2){animation-delay:.95s}
+.js .hero .slot:nth-child(3){animation-delay:1.05s}
+.js .hero .slot:nth-child(4){animation-delay:1.15s}
+.js .hero .slot:nth-child(5){animation-delay:1.25s}
+.js .hero .tag{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:1.5s}
+
+/* Glavni gumb u heroju: sjaj prolazi i ovdje */
+.hero .cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:shine 3.6s 1.9s infinite}
 
 /* Obavijest koja "uživo" iskače u panelu */
 .app{position:relative}
@@ -308,8 +331,8 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
 /* Traka napretka čitanja na vrhu */
 .progress{display:none}
 @supports (animation-timeline:scroll()){
-  .progress{display:block;position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--violet),#FFB37A);transform-origin:0 50%;z-index:40;pointer-events:none;animation:grow linear both;animation-timeline:scroll(root)}
-  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .progress{display:block;position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--violet),#FFB37A);transform-origin:0 50%;z-index:40;pointer-events:none;animation:readBar linear both;animation-timeline:scroll(root)}
+  @keyframes readBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
 
 /* Hero panel se naginje prema mišu (samo desktop, uključuje main.js) */
@@ -341,7 +364,7 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
 
 @media (prefers-reduced-motion:reduce){
   .hero h1 del{animation:none;background-size:100% .09em}
-  .js .hero .kicker,.js .hero h1,.js .hero-sub,.js .hero .cta,.js .hero .cta-micro,.js .hero .app,.js .hero .slot{opacity:1;transform:none;animation:none}
+  .js .hero .kicker,.js .hero h1,.js .hero-sub,.js .hero .cta,.js .hero .cta-micro,.js .hero .app,.js .hero .slot,.js .hero .app-top,.js .hero .app h4,.js .hero .stat,.js .hero .review,.js .hero .tag,.hero .cta::after{opacity:1;transform:none;filter:none;animation:none}
   .js .hero .app{transform:rotate(1.2deg)}
   .js .reveal{opacity:1;transform:none;transition:none}
   .offer .cta::after,.close .cta::after,.toast i,.js .pain-list li.in::before,.js .ba-col.in li::before,.js .features li.in::before,.js .step.in .step-n,.js .guarantee.in .seal,.js .compare.in .compare-row.good,.js .compare.in .compare-row.good::after{animation:none}
@@ -349,7 +372,7 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
   .toast{transition:none}
 }
 @media (max-width:960px){
-  @keyframes appIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+  @keyframes appIn{from{opacity:0;transform:perspective(1400px) translateY(80px) rotateX(28deg) scale(.9)}to{opacity:1;transform:none}}
 }
 
 /* =========================================================
