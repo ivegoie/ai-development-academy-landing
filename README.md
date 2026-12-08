@@ -19,9 +19,9 @@ img/autor.jpg   fotografija autora
    **Svaki korak mora biti stvaran**: za svaki korak upiši vlastiti Stripe Payment Link u `link`, a stari link deaktiviraj kad mu krug istekne.
    Lažni rok koji se vraća na početak je u EU zabranjen (Zakon o zaštiti potrošača / Direktiva o nepoštenoj poslovnoj praksi).
 2. **Meta opis** (`<meta name="description">`) spominje 90 €. Kad cijena poraste, ažuriraj ga ručno.
-3. **Garancija**: `[14]` zamijeni brojem dana ili izbaci sekciju ako je ne nudiš.
-4. **Pravne stranice**: linkovi Uvjeti korištenja, Privatnost i Kontakt u podnožju.
-5. **Brojke programa**: popuni `[XX] lekcija · [XX] sati · [X] projekata` ili izbaci taj red.
+3. **Pravne stranice**: linkovi Uvjeti korištenja, Privatnost i Kontakt u podnožju.
+4. **Videi (uvodni i prve lekcije)**: u `index.html` potraži `data-video=""` (3 kartice) i upiši YouTube link
+   (najbolje "unlisted") ili put do mp4 datoteke. Video se učitava tek kad posjetitelj klikne.
 
 Cijena od 299 € mora biti stvarna cijena nakon zadnjeg koraka.
 

@@ -20,19 +20,21 @@
   CIJENE I ROKOVI se uređuju na vrhu js/main.js (PROMO). Svakih 15 dana cijena raste za korak;
   stranica sama upisuje datum, cijenu, uštedu, odbrojavanje i Stripe link trenutnog kruga.
 -->
-<div class="bar" data-promo>Cijena <s>299 €</s> <strong data-price>90 €</strong> vrijedi do <span data-deadline-text>[datum]</span>.<span class="countdown" hidden> Još <b data-countdown></b>.</span> <a href="#ponuda">Pogledaj ponudu</a></div>
+<div class="bar" data-promo><span><s>299 €</s> <strong data-price>90 €</strong> do <span data-deadline-text>[datum]</span></span><span class="countdown" hidden><b data-countdown></b></span><a href="#ponuda">Pogledaj ponudu</a></div>
 
 <main>
 
-<!-- 1. HERO: obećanje + dokaz rezultata -->
+<!-- 1. HERO -->
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
       <span class="kicker">Za početnike, bez ikakvog predznanja</span>
       <h1>Prestani tražiti od AI-a <del>stranicu</del>. Nauči graditi prave poslovne sustave.</h1>
-      <p class="hero-sub">Korak po korak izgradiš vlastitu web-stranicu s <b>online rezervacijama, bazom klijenata i analitikom</b>, objavljenu na tvojoj domeni. Za svoj posao, za klijente kojima ćeš to naplatiti ili kao prvi korak prema vlastitom poslu u programiranju.</p>
-      <a class="cta" href="#ponuda"><b>Želim pristup za <span data-price>90 €</span></b><small><span data-promo>umjesto 299 €, </span>jednokratno</small></a>
-      <div class="cta-micro"><span>Bez pretplate</span><span>Garancija povrata [14] dana</span><span>Kreneš odmah</span></div>
+      <p class="hero-sub">Izgradi web s <b>online rezervacijama, bazom klijenata i analitikom</b>. Za svoj posao, za klijente ili za portfolio.</p>
+      <div class="hero-buy">
+        <a class="cta" href="#ponuda"><b>Želim pristup za <span data-price>90 €</span></b><small><span data-promo>umjesto 299 €, </span>jednokratno</small></a>
+        <div class="cta-micro"><span>Bez pretplate</span><span>14 dana garancije</span><span>Kreneš odmah</span></div>
+      </div>
     </div>
     <div>
       <div class="app" role="img" aria-label="Primjer sustava koji polaznik izgradi: admin panel salona s terminima, posjetama, rezervacijama i recenzijama">
@@ -54,7 +56,7 @@
         </div>
         <div class="toast" aria-hidden="true"><i></i><span>Nova rezervacija: Lea P., 16:00</span></div>
       </div>
-      <p class="app-caption">Primjer projekta s akademije: ne naslovnica, nego cijeli sustav.</p>
+      <p class="app-caption">Projekt s akademije: cijeli sustav, ne samo naslovnica.</p>
     </div>
   </div>
 </section>
@@ -64,22 +66,22 @@
   <div class="narrow">
     <h2 id="pain-h">Zvuči poznato?</h2>
     <ul class="pain-list">
-      <li>Napišeš „napravi mi web stranicu“ i dobiješ nešto lijepo što ne radi ništa.</li>
-      <li>Zamoliš AI da popravi jednu stvar, a on pokvari tri druge.</li>
-      <li>Ne znaš je li kod siguran, gdje su podaci i što se događa kad nešto pukne.</li>
-      <li>Gledaš tutoriale satima i opet ne znaš odakle krenuti.</li>
-      <li>Agencija ti za sustav rezervacija traži tisuće eura, a sam ga ne znaš napraviti.</li>
+      <li>Tražiš od AI-a stranicu i dobiješ nešto lijepo što ne radi ništa.</li>
+      <li>Popraviš jednu stvar, AI pokvari tri druge.</li>
+      <li>Ne znaš je li kod siguran ni gdje su podaci.</li>
+      <li>Agencija ti za rezervacije traži tisuće eura.</li>
     </ul>
-    <p class="pain-punch">Problem nije AI. Problem je što te nitko nije naučio kako ga voditi.<span>To se uči. Brzo.</span></p>
+    <p class="pain-punch">Problem nije AI. Nitko te nije naučio kako ga voditi.<span>To se uči. Brzo.</span></p>
   </div>
 </section>
 
 <!-- 3. PRILIKA -->
 <section class="window" aria-labelledby="win-h">
   <div class="narrow">
-    <h2 id="win-h">Ovo je trenutak kao rani Bitcoin. Samo što ovdje ne kupuješ, nego učiš.</h2>
-    <p>Prije nekoliko godina svi su pričali o Bitcoinu, a prednost su imali oni koji su ušli rano. S AI-em je isto, s jednom razlikom: <strong>vještinu ti nitko ne može oduzeti niti joj može pasti cijena.</strong></p>
-    <p>Danas osoba koja zna voditi AI sama napravi ono za što je prije trebao cijeli tim. Za godinu dana to će znati puno više ljudi. <strong>Prednost imaš samo ako kreneš sad.</strong></p>
+    <h2 id="win-h">Ovo je trenutak kao rani Bitcoin. Samo što ovdje učiš.</h2>
+    <p>Prednost su imali oni koji su ušli rano. S AI-em je isto, samo što <strong>vještinu ti nitko ne može oduzeti.</strong></p>
+    <p>Za godinu dana ovo će znati puno više ljudi. <strong>Prednost imaš samo ako kreneš sad.</strong></p>
+    <a class="cta cta-mid" href="#ponuda"><b>Želim tu prednost</b><small>pogledaj što dobivaš za <span data-price>90 €</span></small></a>
   </div>
 </section>
 
@@ -87,11 +89,11 @@
 <section class="method" aria-labelledby="method-h">
   <div class="wrap">
     <h2 id="method-h">AI piše kod. Ti vodiš projekt.</h2>
-    <p class="intro">Ne učiš „magične promptove“. Učiš metodu koju koriste profesionalci: AI je tvoj tim programera, a ti si šef koji zna što traži i kako provjeriti rezultat.</p>
+    <p class="intro">Ne učiš „magične promptove“. AI je tvoj tim programera, a ti si šef koji zna što traži.</p>
     <div class="steps">
-      <div class="step"><div class="step-n">1</div><h3>Planiraj</h3><p>Napišeš plan koji AI razumije: što aplikacija radi, koji su podaci i tko se prijavljuje. Kraj nagađanja.</p></div>
-      <div class="step"><div class="step-n">2</div><h3>Gradi</h3><p>Uz Claude Code, Codex, AI skillove i MCP gradiš u malim koracima koje razumiješ i možeš kontrolirati.</p></div>
-      <div class="step"><div class="step-n">3</div><h3>Provjeri</h3><p>Testiraš, nalaziš greške, provjeravaš sigurnost. Tek onda objavljuješ, i znaš da radi.</p></div>
+      <div class="step"><div class="step-n">1</div><h3>Planiraj</h3><p>Napišeš plan koji AI razumije. Kraj nagađanja.</p></div>
+      <div class="step"><div class="step-n">2</div><h3>Gradi</h3><p>Claude Code, Codex, skillovi i MCP, u malim koracima koje kontroliraš.</p></div>
+      <div class="step"><div class="step-n">3</div><h3>Provjeri</h3><p>Testiraš i provjeriš sigurnost. Tek onda objavljuješ.</p></div>
     </div>
 
     <div class="ba">
@@ -100,16 +102,14 @@
         <ul>
           <li>Kopiraš prompt i nadaš se najboljem</li>
           <li>Dobiješ ljušturu bez baze i rezervacija</li>
-          <li>Kad nešto pukne, krećeš ispočetka</li>
           <li>Za svaku izmjenu plaćaš nekoga</li>
         </ul>
       </div>
       <div class="ba-col ba-after">
         <h3>Nakon akademije</h3>
         <ul>
-          <li>Znaš točno što tražiš od AI-a i zašto</li>
-          <li>Imaš sustav s rezervacijama, CRM-om i analitikom</li>
-          <li>Grešku pronađeš i popraviš sam</li>
+          <li>Znaš točno što tražiš od AI-a</li>
+          <li>Imaš sustav s rezervacijama i CRM-om</li>
           <li>Radiš za sebe ili naplaćuješ drugima</li>
         </ul>
       </div>
@@ -122,14 +122,12 @@
   <div class="wrap outcome-grid">
     <div>
       <h2 id="out-h">Na kraju imaš pravi sustav, a ne vježbu.</h2>
-      <p class="lead">Završni projekt je poslovni sustav, recimo za salon, restoran ili teretanu. Ti biraš za koga ga gradiš: za svoj posao, za prvog klijenta ili za portfolio s kojim kreneš u vlastiti posao. Objavljen, testiran i tvoj.</p>
+      <p class="lead">Poslovni sustav za salon, restoran ili teretanu. Za sebe, za klijenta ili za portfolio.</p>
       <ul class="features">
         <li>Online rezervacije</li>
-        <li>Kalendar termina</li>
         <li>Baza klijenata (CRM)</li>
         <li>Prijava korisnika</li>
-        <li>Posjete i izvori prometa</li>
-        <li>Praćenje konverzija</li>
+        <li>Analitika posjeta</li>
         <li>Recenzije</li>
         <li>SEO za Google</li>
         <li>Plaćanja</li>
@@ -139,9 +137,9 @@
     <div class="compare">
       <div class="compare-row bad"><span>Izrada ovakvog sustava u agenciji</span><b>tisuće €</b></div>
       <div class="compare-row bad"><span>Mjesečno održavanje i izmjene</span><b>stalni trošak</b></div>
-      <div class="compare-row good"><span>Naučiš ga graditi i održavati sam</span><b data-price>90 €</b></div>
-      <p class="roi">Ako jednom klijentu naplatiš jednostavan sustav rezervacija, recimo 500 €, akademija ti se isplatila. S prvim projektom.</p>
-      <p class="compare-note">Iznos agencije ovisi o opsegu. Poanta: ono što agencije naplaćuju, ti naučiš raditi sam, za sebe ili za svoje klijente.</p>
+      <div class="compare-row good"><span>Naučiš ga graditi sam</span><b data-price>90 €</b></div>
+      <p class="roi">Naplatiš li jednom klijentu sustav rezervacija, recimo 500 €, akademija se isplatila.</p>
+      <p class="compare-note">Iznos agencije ovisi o opsegu.</p>
     </div>
   </div>
 </section>
@@ -150,21 +148,38 @@
 <section class="programs" aria-labelledby="prog-h">
   <div class="wrap">
     <h2 id="prog-h">Sve što trebaš, u tri programa.</h2>
-    <p class="prog-meta">[XX] lekcija · [XX] sati sadržaja · [X] gotovih projekata</p>
+    <p class="prog-meta">120+ lekcija · 20+ sati sadržaja · 60 zadataka · 5 gotovih projekata</p>
+    <p class="prog-tasks"><b>Nije samo gledanje videa.</b> Svaki program ima zadatke koje moraš napraviti sam.</p>
     <div class="prog p1">
       <div class="prog-label">Program 1<small>neobavezno</small></div>
-      <div><h3>Osnove programiranja</h3><p>HTML, CSS, JavaScript, TypeScript, terminal, Git. Za one koji žele čvrste temelje. Nije uvjet za ostalo.</p></div>
+      <div><h3>Osnove programiranja</h3><p>HTML, CSS, JavaScript, TypeScript, terminal i Git. Nije uvjet za ostalo.</p></div>
       <div class="prog-value">vrijednost 59 €</div>
     </div>
     <div class="prog p2">
       <div class="prog-label">Program 2<small>glavni program</small></div>
-      <div><h3>AI Development</h3><p>AI alati i workflow, React i Next.js, baze podataka, prijava korisnika, rezervacije, CRM, analitika i SEO. Završavaš s poslovnom aplikacijom.</p></div>
+      <div><h3>AI Development</h3><p>AI workflow, React, Next.js, baze, prijava, rezervacije, CRM, analitika i SEO.</p></div>
       <div class="prog-value">vrijednost 110 €</div>
     </div>
     <div class="prog p3">
       <div class="prog-label">Program 3<small>profesionalna razina</small></div>
-      <div><h3>Advanced AI Development</h3><p>AI agenti, RAG, vlastiti MCP serveri, sigurnost (OWASP Top 10), testiranje, CI/CD i skaliranje.</p></div>
+      <div><h3>Advanced AI Development</h3><p>AI agenti, RAG, MCP serveri, sigurnost, testiranje i CI/CD.</p></div>
       <div class="prog-value">vrijednost 130 €</div>
+    </div>
+
+    <!-- PRVE LEKCIJE: u data-video upiši YouTube link (npr. https://youtu.be/abc123XYZ00, može i "unlisted")
+         ili put do mp4 datoteke (npr. video/program-1.mp4). Dok je prazno, kartica piše "video uskoro". -->
+    <div class="lessons">
+      <h3 class="lessons-h">Pogledaj prvu lekciju svakog programa. Besplatno.</h3>
+      <div class="lessons-grid">
+        <button class="lesson p1" type="button" data-video=""><span class="lesson-play" aria-hidden="true"></span><b>Program 1 · prva lekcija</b><small>Osnove programiranja</small></button>
+        <button class="lesson p2" type="button" data-video=""><span class="lesson-play" aria-hidden="true"></span><b>Program 2 · prva lekcija</b><small>AI Development</small></button>
+        <button class="lesson p3" type="button" data-video=""><span class="lesson-play" aria-hidden="true"></span><b>Program 3 · prva lekcija</b><small>Advanced AI Development</small></button>
+      </div>
+    </div>
+
+    <div class="mid-offer" data-promo>
+      <p><b>Sva 3 programa vrijede 299 €.</b> Danas ih dobivaš za <span data-price>90 €</span>.</p>
+      <a class="cta" href="#ponuda"><b>Želim sva 3 programa</b></a>
     </div>
   </div>
 </section>
@@ -175,7 +190,7 @@
     <div class="author-photo"><img src="img/autor.jpg" alt="Osnivač akademije" width="480" height="480" loading="lazy"></div>
     <div>
       <h2 id="author-h">Tko te vodi kroz akademiju</h2>
-      <p><b>Iskusni web developer i osnivač LakiBajta</b>, s praktičnim iskustvom u razvoju web aplikacija, poslovnih sustava i digitalnih proizvoda. Akademiju sam pokrenuo kako bih drugima pokazao kako uz razumijevanje programiranja i moderne AI alate mogu samostalno razvijati profesionalne aplikacije i graditi vlastite digitalne projekte.</p>
+      <p><b>Iskusni web developer i osnivač LakiBajta.</b> Gradim web aplikacije, poslovne sustave i digitalne proizvode. Akademiju sam pokrenuo da i ti uz AI naučiš samostalno graditi profesionalne aplikacije.</p>
     </div>
   </div>
 </section>
@@ -185,9 +200,9 @@
   <div class="wrap">
     <h2 id="imagine-h">Zamisli sebe nakon akademije.</h2>
     <div class="steps">
-      <div class="step"><h3>23:40, ti spavaš.</h3><p>Klijent rezervira termin na sustavu koji si sam napravio. Sustav ga upiše, pošalje potvrdu i podsjetnik. Ti to ujutro samo vidiš.</p></div>
-      <div class="step"><h3>„Tko vam je ovo napravio?“</h3><p>Netko pita vlasnika salona za njegove online rezervacije. Odgovor si ti. I sljedeći put tu uslugu naplatiš.</p></div>
-      <div class="step"><h3>Otvoriš AI i znaš što radiš.</h3><p>Bez kopiranja promptova i nadanja. Znaš što tražiš, kako to provjeriti i gdje gledati kad nešto pukne.</p></div>
+      <div class="step"><h3>23:40, ti spavaš.</h3><p>Klijent rezervira termin na sustavu koji si ti napravio. Potvrda i podsjetnik idu sami.</p></div>
+      <div class="step"><h3>„Tko vam je ovo napravio?“</h3><p>Odgovor si ti. I sljedeći put to naplatiš.</p></div>
+      <div class="step"><h3>Otvoriš AI i znaš što radiš.</h3><p>Bez nadanja. Kad nešto pukne, znaš gdje gledati.</p></div>
     </div>
   </div>
 </section>
@@ -196,42 +211,50 @@
 <section id="ponuda" class="offer-sec" aria-labelledby="offer-h">
   <div class="narrow">
     <h2 id="offer-h">Sve ovo dobivaš danas</h2>
-    <p class="sub">Jedno plaćanje. Bez pretplate. Bez skrivenih troškova.</p>
+    <p class="sub">Jedno plaćanje. Bez pretplate.</p>
     <div class="offer">
       <ul class="stack">
         <li>Program 1: Osnove programiranja <b>59 €</b></li>
         <li>Program 2: AI Development <b>110 €</b></li>
         <li>Program 3: Advanced AI Development <b>130 €</b></li>
-        <li class="inc">Praktični projekti i početni kod na GitHubu <b>uključeno</b></li>
-        <li class="inc">AI asistent za učenje, dostupan uvijek <b>uključeno</b></li>
-        <li class="inc">Biblioteka AI skillova, predložaka i checklista <b>uključeno</b></li>
-        <li class="inc">Sve buduće nadogradnje sadržaja <b>uključeno</b></li>
-        <li class="inc">Potvrda o završetku programa <b>uključeno</b></li>
+        <li class="inc">Praktični zadaci u svakom programu <b>uključeno</b></li>
+        <li class="inc">Projekti i početni kod na GitHubu <b>uključeno</b></li>
+        <li class="inc">AI asistent za učenje <b>uključeno</b></li>
+        <li class="inc">Biblioteka AI skillova i predložaka <b>uključeno</b></li>
+        <li class="inc">Sve buduće nadogradnje <b>uključeno</b></li>
+        <li class="inc">Potvrda o završetku <b>uključeno</b></li>
       </ul>
       <div class="total"><span>Ukupna vrijednost</span><s>299 €</s></div>
       <div class="today">
         <p>Tvoja cijena danas</p>
         <strong data-price data-price-from="299" data-price-to="90">90 €</strong>
-        <small data-promo>Uštediš <span data-save>209 €</span> (<span data-pct>−70 %</span>). <b class="coffee">To je oko <span data-coffees>45</span> kava.</b>Ako možeš trošiti na kavu, možeš uložiti i u sebe. Kava ti ne vraća novac, ova vještina može.</small>
+        <small data-promo>Uštediš <span data-save>209 €</span> (<span data-pct>−70 %</span>). <b class="coffee">To je oko <span data-coffees>45</span> kava.</b>Kava ti ne vraća novac. Ova vještina može.</small>
       </div>
       <a class="cta" href="#kupi" data-buy><b>Da, želim pristup za <span data-price>90 €</span></b></a>
-      <div class="cta-micro"><span>Pristup odmah</span><span>Garancija povrata [14] dana</span><span>Jednokratno</span></div>
+      <div class="cta-micro"><span>Pristup odmah</span><span>14 dana garancije</span><span>Jednokratno</span></div>
       <p class="deadline" data-promo>Nakon <span data-deadline-text>[datum]</span> cijena raste<span class="countdown" hidden> (još <b data-countdown></b>)</span>.</p>
     </div>
   </div>
 </section>
 
 <!-- 8. UKLANJANJE RIZIKA -->
-<!-- Garanciju objavi samo ako je stvarno nudiš. Prilagodi broj dana i uvjete. -->
 <section aria-labelledby="g-h">
   <div class="narrow">
     <div class="guarantee">
-      <div class="seal"><b>[14]</b><span>dana garancije</span></div>
+      <div class="seal"><b>14</b><span>dana garancije</span></div>
       <div>
         <h2 id="g-h">Rizik je na nama, ne na tebi.</h2>
-        <p>Prođi lekcije, napravi prve projekte. Ako u [14] dana zaključiš da ti akademija ne vrijedi tih <span data-price>90 €</span>, javi se i vraćamo ti novac. Bez ispitivanja i bez sitnih slova.</p>
+        <p>Ako u 14 dana zaključiš da akademija nije za tebe, javi se i vraćamo ti novac. Bez pitanja i sitnih slova.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 8b. UVODNI VIDEO (za neodlučne, nakon garancije): u data-video upiši YouTube link ili put do mp4 (kao kod prvih lekcija) -->
+<section class="intro-video" aria-labelledby="intro-h">
+  <div class="narrow">
+    <h2 id="intro-h">Još te nisam uvjerio? Pogledaj uvodni video.</h2>
+    <button class="lesson p2 lesson-intro" type="button" data-video=""><span class="lesson-play" aria-hidden="true"></span><b>Uvodni video</b><small>Što ćeš naučiti i je li za tebe</small></button>
   </div>
 </section>
 
@@ -243,19 +266,18 @@
       <div class="fit-col fit-yes">
         <h3>Da, ako</h3>
         <ul>
-          <li>želiš pokrenuti vlastiti posao u programiranju ili raditi kao freelancer</li>
-          <li>želiš raditi web-stranice i sustave za klijente</li>
-          <li>imaš posao i želiš vlastiti sustav, bez skupe agencije</li>
-          <li>želiš novu vještinu koja vrijedi sada i za deset godina</li>
-          <li>spreman si odvojiti 20 do 30 minuta dnevno</li>
+          <li>želiš raditi kao freelancer ili pokrenuti svoj posao</li>
+          <li>želiš raditi sustave za klijente</li>
+          <li>imaš posao i trebaš sustav bez skupe agencije</li>
+          <li>imaš 20 do 30 minuta dnevno</li>
         </ul>
       </div>
       <div class="fit-col fit-no">
         <h3>Ne, ako</h3>
         <ul>
-          <li>tražiš gumb koji „sam napravi sve“ bez tvog truda</li>
+          <li>tražiš gumb koji „sam napravi sve“</li>
           <li>očekuješ zaradu preko noći</li>
-          <li>nisi spreman napraviti nijedan zadatak sam</li>
+          <li>nisi spreman raditi zadatke</li>
         </ul>
       </div>
     </div>
@@ -268,35 +290,43 @@
     <h2 id="faq-h">Ali što ako…</h2>
     <details>
       <summary>…nisam tehnički tip?</summary>
-      <p>Akademija je napravljena upravo za tebe. Kreće od nule, sve se objašnjava jednostavno, a AI asistent ti pomaže kad zapneš. Ako znaš koristiti mobitel i e-mail, možeš ovo.</p>
+      <p>Kreće se od nule, a AI asistent ti pomaže kad zapneš. Ako znaš koristiti mobitel, možeš ovo.</p>
     </details>
     <details>
       <summary>…nemam vlastiti posao?</summary>
-      <p>Ne treba ti. Salon i ostali poslovi samo su primjeri projekata. Možeš graditi za izmišljeni posao, za prijatelja ili za prvog klijenta. Na kraju imaš portfolio s kojim možeš krenuti u vlastiti posao.</p>
+      <p>Ne treba ti. Gradiš za izmišljeni posao, prijatelja ili prvog klijenta, i dobiješ portfolio.</p>
     </details>
     <details>
       <summary>…nemam vremena?</summary>
-      <p>Lekcije traju 5 do 15 minuta. Jedna lekcija dnevno je dovoljna da napreduješ, a tempo biraš sam.</p>
+      <p>Lekcije traju 5 do 15 minuta. Tempo biraš sam.</p>
+    </details>
+    <details>
+      <summary>…koliko brzo vidim prvi rezultat?</summary>
+      <p>Prvi projekt objaviš već u prvom programu. Napredak vidiš nakon nekoliko dana.</p>
+    </details>
+    <details>
+      <summary>…mogu li ovo stvarno naplaćivati?</summary>
+      <p>Možeš. Mnogi saloni, restorani i teretane nemaju online rezervacije, a ti ćeš ih znati napraviti. Klijente tražiš sam i zaradu ne obećavamo.</p>
     </details>
     <details>
       <summary>…AI za godinu dana sve promijeni?</summary>
-      <p>Zato su buduće nadogradnje uključene. Kad se alati promijene, mijenjaju se i lekcije, a ti ih dobivaš besplatno. Metoda planiranja, gradnje i provjere ostaje ista.</p>
+      <p>Nadogradnje su uključene. Kad se alati promijene, mijenjaju se i lekcije, besplatno.</p>
     </details>
     <details>
       <summary>…zašto je tako jeftino?</summary>
-      <p>Prvi polaznici dobivaju najnižu cijenu. Svakih 15 dana cijena raste za korak, sve do pune cijene od 299 €. Tko uđe ranije, plaća manje i zadržava pristup sa svim budućim nadogradnjama.</p>
+      <p>Prvi polaznici dobivaju najnižu cijenu. Svakih 15 dana cijena raste, do 299 €.</p>
     </details>
     <details>
       <summary>…mi se ne svidi?</summary>
-      <p>Imaš [14] dana garancije. Ako akademija nije za tebe, vraćamo ti novac.</p>
+      <p>Imaš 14 dana garancije. Vraćamo ti novac.</p>
     </details>
     <details>
       <summary>…trebam li još nešto platiti?</summary>
-      <p>Za rad ti treba pretplata na AI alat za programiranje, obično oko 20 € mjesečno, i domena, otprilike 10 do 15 € godišnje. GitHub, Vercel i Supabase imaju besplatne planove dovoljne za učenje.</p>
+      <p>AI alat, oko 20 € mjesečno, i domena, oko 10 do 15 € godišnje. Za učenje ostalo ima besplatne planove.</p>
     </details>
     <details>
       <summary>…dobivam li certifikat?</summary>
-      <p>Da, potvrdu o završetku svakog programa s tvojim imenom, datumom, brojem certifikata i kompetencijama. Potvrđuje završenu edukaciju i nije službena akreditacija.</p>
+      <p>Da, potvrdu o završetku s tvojim imenom i brojem certifikata. Nije službena akreditacija.</p>
     </details>
   </div>
 </section>
@@ -305,12 +335,12 @@
 <section class="close" aria-labelledby="close-h">
   <div class="narrow">
     <h2 id="close-h">Sad imaš dva izbora.</h2>
-    <p>Zatvoriti ovu stranicu i nastaviti kao dosad: prompt, prazna stranica, frustracija, plaćanje drugima.</p>
+    <p>Zatvoriti stranicu i nastaviti kao dosad.</p>
     <p><strong>Ili za <span data-price>90 €</span> naučiti graditi sustave koje većina ljudi ne zna ni zamisliti.</strong></p>
-    <p>Za godinu dana svejedno ćeš biti godinu stariji. Jedino je pitanje hoćeš li tada znati graditi ovakve sustave.</p>
+    <p>Za godinu dana svejedno ćeš biti godinu stariji. Pitanje je samo što ćeš tada znati.</p>
     <a class="cta" href="#kupi" data-buy><b>Biram drugo. Želim pristup.</b><small><span data-price>90 €</span><span data-promo> umjesto 299 €</span>, jednokratno</small></a>
-    <div class="cta-micro"><span>Pristup odmah</span><span>Garancija [14] dana</span></div>
-    <p class="ps" data-promo><b>P.S.</b> Cijena od <span data-price>90 €</span> vrijedi do <span data-deadline-text>[datum]</span>.</p>
+    <div class="cta-micro"><span>Pristup odmah</span><span>14 dana garancije</span></div>
+    <p class="ps" data-promo><b>P.S.</b> Cijena od <span data-price>90 €</span> vrijedi do <span data-deadline-text>[datum]</span>.<span class="countdown" hidden> Još <b data-countdown></b>.</span></p>
   </div>
 </section>
 

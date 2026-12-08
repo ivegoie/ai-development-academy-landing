@@ -33,7 +33,7 @@
     ['ovisi o opsegu', 'zavisi od obima'],
     // "što" postaje "šta" samo u pitanjima; odnosno "što" (nešto što, ono što) ostaje
     ['znaš što', 'znaš šta'], ['zna što', 'zna šta'], ['što aplikacija', 'šta aplikacija'],
-    ['što se događa', 'šta se događa'], ['što ako', 'šta ako'], ['za što', 'za šta'], ['točno što', 'tačno šta']
+    ['što se događa', 'šta se događa'], ['što ako', 'šta ako'], ['za što', 'za šta'], ['točno što', 'tačno šta'], ['što ćeš', 'šta ćeš'], ['pogledaj što', 'pogledaj šta']
   ];
   var BS_SR_WORDS = {
     tko: 'ko', netko: 'neko', nitko: 'niko', 'točno': 'tačno',
@@ -41,7 +41,7 @@
     sustav: 'sistem', sustava: 'sistema', sustave: 'sisteme', sustavu: 'sistemu',
     projekt: 'projekat', uvjet: 'uslov', uvjeti: 'uslovi', privola: 'saglasnost', kupnja: 'kupovina',
     dobivam: 'dobijam', 'dobivaš': 'dobijaš', dobivaju: 'dobijaju', dobivati: 'dobijati',
-    kontrolirati: 'kontrolisati', rezervira: 'rezerviše', rezervirao: 'rezervisao', tutoriale: 'tutorijale',
+    kontrolirati: 'kontrolisati', 'kontroliraš': 'kontrolišeš', rezervira: 'rezerviše', rezervirao: 'rezervisao', tutoriale: 'tutorijale',
     'siječnja': 'januara', 'veljače': 'februara', 'ožujka': 'marta', travnja: 'aprila', svibnja: 'maja', lipnja: 'juna',
     srpnja: 'jula', rujna: 'septembra', listopada: 'oktobra', studenoga: 'novembra', prosinca: 'decembra'
   };
@@ -56,7 +56,7 @@
   var SR = {
     phrases: [
       ['ovaj tjedan', 'ove nedelje'], ['s Googlea', 'sa Gugla'], ['tvojoj domeni', 'tvom domenu'], ['vrijedi do', 'važi do'],
-      ['je li', 'da li je'], ['dobivam li', 'da li dobijam'], ['trebam li', 'da li treba'], ['hoćeš li', 'da li ćeš']
+      ['je li', 'da li je'], ['dobivam li', 'da li dobijam'], ['trebam li', 'da li treba'], ['hoćeš li', 'da li ćeš'], ['mogu li', 'da li mogu']
     ],
     words: {
       kolovoza: 'avgusta', posjetitelj: 'posetilac', eura: 'evra', certifikat: 'sertifikat', certifikata: 'sertifikata',
@@ -66,9 +66,9 @@
       lijepo: 'lepo', mijenjaju: 'menjaju', 'mjesečno': 'mesečno', ovdje: 'ovde', podsjetnik: 'podsetnik',
       posjeta: 'poseta', posjetama: 'posetama', posjete: 'posete', prije: 'pre', primjer: 'primer', primjeri: 'primeri',
       promijene: 'promene', promijeni: 'promeni', prosjek: 'prosek', 'provjeravaš': 'proveravaš', provjere: 'provere',
-      provjeri: 'proveri', provjeriti: 'proveriti', razumije: 'razume', razumijevanje: 'razumevanje', 'razumiješ': 'razumeš',
-      'sljedeći': 'sledeći', umjesto: 'umesto', uvijek: 'uvek', 'vježbu': 'vežbu', 'vještina': 'veština',
-      'vještinu': 'veštinu', vrijedi: 'vredi', vrijednost: 'vrednost'
+      provjeri: 'proveri', provjeriti: 'proveriti', 'provjeriš': 'proveriš', razumije: 'razume', razumijevanje: 'razumevanje', 'razumiješ': 'razumeš',
+      'sljedeći': 'sledeći', uvjerio: 'uverio', umjesto: 'umesto', uvijek: 'uvek', 'vježbu': 'vežbu', 'vještina': 'veština',
+      'vještinu': 'veštinu', vrijedi: 'vredi', vrijede: 'vrede', vrijednost: 'vrednost'
     }
   };
 

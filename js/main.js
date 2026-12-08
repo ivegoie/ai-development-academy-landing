@@ -61,7 +61,8 @@
       var ms = deadline - Date.now();
       if (ms <= 0) { location.reload(); return; } // novi krug: nova cijena i link
       var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
-      setAll('[data-countdown]', (d ? d + ' d ' : '') + h + ' h ' + String(m).padStart(2, '0') + ' min ' + String(s).padStart(2, '0') + ' s');
+      var p2 = function (n) { return String(n).padStart(2, '0'); };
+      setAll('[data-countdown]', (d ? d + ' d ' : '') + p2(h) + ':' + p2(m) + ':' + p2(s));
       document.querySelectorAll('.countdown').forEach(function (el) { el.hidden = false; });
     };
     tick();
@@ -113,11 +114,12 @@
 
   /* ---------- Otkrivanje sadržaja pri skrolanju ---------- */
   var groups = [
+    '.intro-video h2', '.intro-video .lesson',
     '.pain h2', '.pain-list li', '.pain-punch',
-    '.window h2', '.window p',
+    '.window h2', '.window p', '.cta-mid',
     '.method h2', '.method .intro', '.step', '.ba-col',
     '.outcome h2', '.outcome .lead', '.features li', '.compare',
-    '.programs h2', '.prog-meta', '.prog', '.author',
+    '.programs h2', '.prog-meta', '.prog-tasks', '.prog', '.lessons', '.mid-offer', '.author',
     '.imagine h2', '.offer-sec h2', '.offer-sec .sub', '.offer',
     '.guarantee', '#fit-h', '.fit-col',
     '.faq h2', '.faq details',
@@ -175,6 +177,29 @@
   } else if (sticky) {
     sticky.classList.add('show');
   }
+
+  /* ---------- Prve lekcije: video se učitava tek na klik ---------- */
+  document.querySelectorAll('.lesson').forEach(function (btn) {
+    var v = btn.dataset.video.trim();
+    if (!v) { btn.disabled = true; return; }
+    var yt = v.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/) || (/^[\w-]{11}$/.test(v) ? [v, v] : null);
+    btn.addEventListener('click', function () {
+      var box = document.createElement('div'), player;
+      box.className = btn.className + ' lesson-on';
+      if (yt) {
+        player = document.createElement('iframe');
+        player.src = 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?autoplay=1&rel=0';
+        player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        player.allowFullscreen = true;
+      } else {
+        player = document.createElement('video');
+        player.src = v; player.controls = true; player.autoplay = true; player.playsInline = true;
+      }
+      player.title = btn.querySelector('b').textContent;
+      box.appendChild(player);
+      btn.replaceWith(box);
+    });
+  });
 
   /* ---------- FAQ: otvoreno samo jedno pitanje ---------- */
   var details = document.querySelectorAll('.faq details');
