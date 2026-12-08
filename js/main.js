@@ -138,6 +138,7 @@
   var groups = [
     '.intro-video h2', '.intro-video .lesson',
     '.pain h2', '.pain-list li', '.pain-punch',
+    '.beliefs h2', '.beliefs .intro', '.road-sec h2', '.road-sec .intro', '.road li',
     '.window h2', '.window p', '.cta-mid',
     '.method h2', '.method .intro', '.step', '.ba-col',
     '.outcome h2', '.outcome .lead', '.features li', '.compare',
