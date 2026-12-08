@@ -166,14 +166,9 @@ section{padding:96px 0}
 .guarantee h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:12px}
 .guarantee p{color:var(--ink-soft);font-size:1.08rem}
 
-/* fit */
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.fit-col{border-radius:22px;padding:32px;background:#fff;border:1px solid var(--line)}
-.fit-col h3{font-size:1.4rem;margin-bottom:16px}
-.fit-col ul{margin:0;padding-left:20px;display:grid;gap:10px}
-.fit-yes h3{color:var(--green)}
-.fit-no{background:#F6F1F2;border-color:#EBD9DC}
-.fit-no h3{color:var(--red)}
+/* za koga je: ista komponenta kao Danas / Nakon akademije */
+.ba-fit{margin-top:0}
+.fit-h{font-size:clamp(1.7rem,3.4vw,2.4rem);text-align:center;margin-bottom:24px}
 
 /* faq */
 .faq h2{margin-bottom:28px}
@@ -212,7 +207,7 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
   body{font-size:17px}
   section{padding:72px 0}
   .hero{padding:40px 0 72px}
-  .ba,.fit{grid-template-columns:1fr}
+  .ba{grid-template-columns:1fr}
   .features{grid-template-columns:1fr}
   .app-body{grid-template-columns:1fr}
   .app-col+.app-col{border-left:0;border-top:1px solid var(--line)}
@@ -453,7 +448,6 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
   .guarantee{gap:18px}
   .seal{width:104px;height:104px}
   .seal b{font-size:2.2rem}
-  .fit-col{padding:22px}
   summary{font-size:1.02rem;padding:18px 40px 18px 0}
   .close p{font-size:1.02rem}
 }
