@@ -269,8 +269,51 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
 @keyframes ping{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
 
 /* Otkrivanje sadržaja pri skrolanju */
-.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
-.js .reveal.in{opacity:1;transform:none}
+/* expo-out: brz ulaz, dugo i mekano slijetanje */
+.js .reveal{opacity:0;transform:translateY(44px) scale(.97);filter:blur(5px);transition:opacity .8s cubic-bezier(.16,1,.3,1), transform 1.1s cubic-bezier(.16,1,.3,1), filter .8s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none;filter:none}
+
+/* Naslovi: svaka riječ izranja iz maske (riječi razdvaja main.js) */
+.js h2.split{opacity:1;transform:none;filter:none}
+.js h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .04em .16em;margin:-.12em -.04em -.16em}
+.js h2 .w>span{display:inline-block;transform:translateY(115%) rotate(4deg);transform-origin:0 100%;transition:transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*.06s)}
+.js h2.in .w>span,.js .in h2 .w>span{transform:none}
+
+/* Kvačice i križići se "ucrtaju" jedan za drugim */
+.js .ba-col.in li::before,.js .features li.in::before{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--d,0s) + .25s)}
+.js .ba-after.in li::before,.js .features li.in::before{animation-name:check}
+.js .ba-col.in li:nth-child(2)::before{animation-delay:.37s}
+.js .ba-col.in li:nth-child(3)::before{animation-delay:.49s}
+.js .ba-col.in li:nth-child(4)::before{animation-delay:.61s}
+.js .ba-col.in li:nth-child(5)::before{animation-delay:.73s}
+.js .ba-col.in li:nth-child(6)::before{animation-delay:.85s}
+@keyframes check{from{transform:rotate(-45deg) scale(0)}to{transform:rotate(-45deg) scale(1)}}
+
+/* Brojevi koraka i garancija "udare" na mjesto */
+.step-n{transform-origin:0 60%}
+.js .step.in .step-n{animation:slam .7s calc(var(--d,0s) + .15s) cubic-bezier(.3,1.5,.5,1) both}
+.js .guarantee.in .seal{animation:stamp .8s .3s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes slam{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+@keyframes stamp{from{opacity:0;transform:scale(1.9) rotate(-14deg)}to{opacity:1;transform:none}}
+
+/* "Naučiš ga graditi sam": red sleti, pa preko njega prođe sjaj */
+.compare-row.good{position:relative;overflow:hidden}
+.js .compare.in .compare-row.good{animation:land .8s .35s cubic-bezier(.3,1.5,.5,1) both}
+.js .compare.in .compare-row.good::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);animation:shine 3.6s 1.1s infinite}
+@keyframes land{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
+
+/* Statistike programa: pločice iskoče, brojevi se odbroje (main.js) */
+.prog-stats b{font-variant-numeric:tabular-nums}
+
+/* Traka napretka čitanja na vrhu */
+.progress{display:none}
+@supports (animation-timeline:scroll()){
+  .progress{display:block;position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--violet),#FFB37A);transform-origin:0 50%;z-index:40;pointer-events:none;animation:grow linear both;animation-timeline:scroll(root)}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+/* Hero panel se naginje prema mišu (samo desktop, uključuje main.js) */
+.js .hero .app.tilt{opacity:1;animation:none;transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(1.2deg);transition:transform .6s cubic-bezier(.16,1,.3,1)}
 
 /* Bolne točke: križić "udari" kad se pojavi */
 .js .pain-list li.in::before{animation:pop .4s var(--d,0s) cubic-bezier(.3,1.6,.5,1) both}
@@ -301,7 +344,8 @@ footer{padding:32px 0 40px;color:var(--ink-soft);font-size:.9rem}
   .js .hero .kicker,.js .hero h1,.js .hero-sub,.js .hero .cta,.js .hero .cta-micro,.js .hero .app,.js .hero .slot{opacity:1;transform:none;animation:none}
   .js .hero .app{transform:rotate(1.2deg)}
   .js .reveal{opacity:1;transform:none;transition:none}
-  .offer .cta::after,.close .cta::after,.toast i,.js .pain-list li.in::before{animation:none}
+  .offer .cta::after,.close .cta::after,.toast i,.js .pain-list li.in::before,.js .ba-col.in li::before,.js .features li.in::before,.js .step.in .step-n,.js .guarantee.in .seal,.js .compare.in .compare-row.good,.js .compare.in .compare-row.good::after{animation:none}
+  .js .reveal{filter:none}
   .toast{transition:none}
 }
 @media (max-width:960px){

@@ -119,13 +119,33 @@
     '.window h2', '.window p', '.cta-mid',
     '.method h2', '.method .intro', '.step', '.ba-col',
     '.outcome h2', '.outcome .lead', '.features li', '.compare',
-    '.programs h2', '.prog-meta', '.prog-tasks', '.prog', '.lessons', '.mid-offer', '.author',
-    '.imagine h2', '.offer-sec h2', '.offer-sec .sub', '.offer',
-    '.guarantee', '#fit-h', '.fit-col',
+    '.programs h2', '.prog-stats div', '.prog-tasks', '.prog', '.lessons', '.mid-offer', '.author',
+    '.imagine h2', '.offer-sec h2', '.offer-sec .sub', '.offer', '.after-buy li',
+    '.guarantee', '.fit-h',
     '.faq h2', '.faq details',
     '.close h2', '.close p', '.close .cta'
   ];
   var targets = [];
+
+  // Naslovi: svaku riječ u masku, da izranjaju jedna za drugom.
+  // Radi se tek ovdje, nakon što je i18n.js već preveo tekst.
+  if (!reduce) document.querySelectorAll('main h2').forEach(function (h) {
+    var n = 0, walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (t) {
+      var frag = document.createDocumentFragment();
+      t.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var w = document.createElement('span'), inner = document.createElement('span');
+        w.className = 'w'; inner.textContent = part; inner.style.setProperty('--i', n++);
+        w.appendChild(inner); frag.appendChild(w);
+      });
+      t.replaceWith(frag);
+    });
+    h.classList.add('split');
+  });
+
   groups.forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (el, idx) {
       el.classList.add('reveal');
@@ -143,6 +163,42 @@
     targets.forEach(function (el) { io.observe(el); });
   } else {
     targets.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Statistike programa: 120+, 20+, 60, 5 se odbroje ---------- */
+  if (hasIO && !reduce) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var b = en.target, m = b.dataset.n.match(/^(\d+)(.*)$/);
+        countUp(b, 0, +m[1], 1400, m[2]);
+        sio.unobserve(b);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.prog-stats b').forEach(function (b) {
+      if (!/^\d/.test(b.textContent)) return;
+      b.dataset.n = b.textContent;
+      b.textContent = '0' + b.textContent.replace(/^\d+/, '');
+      sio.observe(b);
+    });
+  }
+
+  /* ---------- Hero panel se naginje prema mišu (desktop) ---------- */
+  var app = document.querySelector('.hero .app'), hero = document.querySelector('.hero');
+  if (app && hero && !reduce && window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:961px)').matches) {
+    app.addEventListener('animationend', function (e) {
+      if (e.target !== app) return;
+      app.classList.add('tilt');
+      hero.addEventListener('pointermove', function (ev) {
+        var r = app.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - 0.5, y = (ev.clientY - r.top) / r.height - 0.5;
+        app.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
+        app.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
+      });
+      hero.addEventListener('pointerleave', function () {
+        app.style.removeProperty('--rx'); app.style.removeProperty('--ry');
+      });
+    });
   }
 
   /* ---------- Cijena u ponudi pada s 299 € na 90 € ---------- */
